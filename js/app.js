@@ -39,7 +39,7 @@ const App = {
     if (this.scope === 'tenant') groups['Home'] = [{id:'dashboard', title:'Dashboard'}];
     mods.forEach(m => { (groups[m.group] = groups[m.group] || []).push(m); });
     groups['Reports'] = [{id:'reports', title:'Reports'}];
-    let html = '<a class="logo" href="index.html">Bazaar<span>ia</span></a><nav>';
+    let html = '<a class="logo" href="index.html"><span class="brand-name">BAZAAR ONE</span></a><nav>';
     for (const [g, items] of Object.entries(groups)) {
       html += '<div class="nav-group"><h3>' + esc(g) + '</h3>' +
         items.map(m => '<a href="#/' + m.id + '" data-mod="' + m.id + '">' + esc(m.title) + '</a>').join('') + '</div>';
@@ -113,7 +113,7 @@ const App = {
     const blob = new Blob([DB.exportAll()], { type: 'application/json' });
     const a = document.createElement('a');
     a.href = URL.createObjectURL(blob);
-    a.download = 'bazaaria-data.json';
+    a.download = 'bazaarone-data.json';
     a.click();
     URL.revokeObjectURL(a.href);
     toast('Data exported as JSON.', 'success');

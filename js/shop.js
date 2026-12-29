@@ -9,7 +9,6 @@ document.addEventListener('DOMContentLoaded', () => {
   const chipsWrap = document.getElementById('cat-chips');
   const countEl = document.getElementById('result-count');
   const featuredMode = !qInput && !catSel; /* home page: no search/filter controls */
-  /* Only categories that actually have active products (no empty chips). */
   const cats = DB.all('categories').filter(c => DB.all('products')
     .some(p => p.status === 'active' && String(p.category) === String(c.id)));
   const params = new URLSearchParams(location.search);
@@ -34,6 +33,7 @@ document.addEventListener('DOMContentLoaded', () => {
     homeChips.innerHTML = '<a class="chip" href="shop.html">All products</a>' +
       cats.map(c => '<a class="chip" href="shop.html?cat=' + c.id + '">' + esc(c.name) + '</a>').join('');
   }
+
   const sameId = (a, b) => String(a) === String(b);
   const variantsOf = p => DB.all('variants').filter(v => sameId(v.product, p.id));
   const stockOf = variantId => DB.all('inventory')
@@ -54,15 +54,29 @@ document.addEventListener('DOMContentLoaded', () => {
     if (shop && shop.rating) return { value: Number(shop.rating).toFixed(1), label: 'shop rating' };
     return null;
   }
+  /* Discount: oldPrice is the pre-sale price; price/variant price is what buyers pay. */
+  const discountPct = (selling, old) => (old > selling && selling > 0)
+    ? Math.round((1 - selling / old) * 100) : 0;
+  const oldFor = (p, selling) => (p.oldPrice && p.price)
+    ? Math.round(selling * Number(p.oldPrice) / Number(p.price) / 10) * 10 : 0;
+  function priceHtml(p, selling) {
+    const old = oldFor(p, selling);
+    const pct = discountPct(selling, old);
+    return '<span class="price-now">' + DB.fmt(selling) + '</span>' +
+      (pct ? ' <s class="old-price">' + DB.fmt(old) + '</s>' +
+        ' <span class="discount-badge">-' + pct + '%</span>' : '');
+  }
   function thumb(p, cat) {
     const initials = p.name.split(' ').slice(0, 2).map(w => w[0]).join('').toUpperCase();
     const tone = 'tone-' + ((Number(p.category) || 1) % 6 + 1);
     const img = p.image
       ? '<img src="' + esc(p.image) + '" alt="' + esc(p.name) + '" loading="lazy" onerror="this.remove()">'
       : '';
-    return '<div class="product-thumb ' + tone + '">' + img +
+    const pct = discountPct(Number(p.price), Number(p.oldPrice));
+    const badge = pct ? '<span class="discount-badge thumb-badge">-' + pct + '% OFF</span>' : '';
+    return '<div class="product-thumb ' + tone + '">' + img + badge +
       '<span class="thumb-initials" aria-hidden="true">' + esc(initials) + '</span>' +
-      '<span class="thumb-cat" aria-hidden="true">' + esc(cat ? cat.name : 'Bazaaria') + '</span></div>';
+      '<span class="thumb-cat" aria-hidden="true">' + esc(cat ? cat.name : 'BAZAAR ONE') + '</span></div>';
   }
   function card(p) {
     const variants = variantsOf(p);
@@ -92,8 +106,9 @@ document.addEventListener('DOMContentLoaded', () => {
       (rating ? '<div class="rating" aria-label="Rated ' + rating.value + ' out of 5, ' + rating.label + '">' +
         '<span aria-hidden="true">★</span> ' + rating.value + ' <span class="muted">(' + rating.label + ')</span></div>' : '') +
       variantSelect +
-      '<div class="product-foot"><div class="price" data-price-for="' + p.id + '">' +
-        DB.fmt(first ? first.price : p.price) + '</div>' +
+      '<div class="product-foot"><div class="price price-row" data-price-for="' + p.id +
+        '" data-base-price="' + p.price + '" data-old-price="' + (p.oldPrice || '') + '">' +
+        priceHtml(p, first ? first.price : p.price) + '</div>' +
       '<div class="small muted">' + variants.length + ' variant' + (variants.length === 1 ? '' : 's') + ' · Demo data</div></div>' +
       '<div class="product-actions">' +
       '<button class="btn btn-primary" data-add="' + (first ? first.id : '') + '"' +
@@ -113,7 +128,6 @@ document.addEventListener('DOMContentLoaded', () => {
     else if (sort === 'price-desc') products.sort((a, b) => minPrice(b) - minPrice(a));
     else if (sort === 'name') products.sort((a, b) => a.name.localeCompare(b.name));
     if (featuredMode) {
-      /* Featured mix: first product from each category, round-robin, max 6. */
       const picked = [], seenCats = new Set();
       for (const p of products) {
         if (picked.length >= 6) break;
@@ -140,7 +154,15 @@ document.addEventListener('DOMContentLoaded', () => {
     grid.querySelectorAll('[data-variant-for]').forEach(sel => sel.addEventListener('change', () => {
       const opt = sel.options[sel.selectedIndex];
       const priceEl = grid.querySelector('[data-price-for="' + sel.dataset.variantFor + '"]');
-      if (priceEl && opt) priceEl.textContent = DB.fmt(Number(opt.dataset.price));
+      if (priceEl && opt) {
+        const selling = Number(opt.dataset.price);
+        const base = Number(priceEl.dataset.basePrice), oldBase = Number(priceEl.dataset.oldPrice);
+        const old = (oldBase && base) ? Math.round(selling * oldBase / base / 10) * 10 : 0;
+        const pct = discountPct(selling, old);
+        priceEl.innerHTML = '<span class="price-now">' + DB.fmt(selling) + '</span>' +
+          (pct ? ' <s class="old-price">' + DB.fmt(old) + '</s>' +
+            ' <span class="discount-badge">-' + pct + '%</span>' : '');
+      }
       const cardEl = sel.closest('.product-card');
       const addBtn = cardEl ? cardEl.querySelector('[data-add]') : null;
       if (addBtn) {

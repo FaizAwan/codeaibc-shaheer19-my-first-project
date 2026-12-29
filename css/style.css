@@ -265,3 +265,31 @@ table{min-width:560px}
 .toast{background:#111111}
 .toast.success{background:#111111}
 .toast.error{background:var(--primary-dark)}
+/* --- sale / discount (2026-12-29) --- */
+.price-row{display:flex;align-items:center;gap:var(--sp-2);flex-wrap:wrap}
+.price-now{font-weight:800;color:var(--primary)}
+.old-price{color:var(--muted);font-weight:600;font-size:.92rem;text-decoration:line-through}
+.discount-badge{display:inline-block;background:var(--primary);color:#fff;font-size:.72rem;font-weight:800;letter-spacing:.03em;padding:2px 8px;border-radius:999px;white-space:nowrap}
+.product-thumb{position:relative}
+.thumb-badge{position:absolute;top:10px;left:10px;z-index:3;box-shadow:0 2px 8px rgba(17,17,17,.35)}
+.sale-banner{position:relative;border-radius:14px;overflow:hidden;background:#111111;color:#fff;min-height:260px;display:flex;align-items:center;box-shadow:var(--shadow)}
+.sale-banner img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 30%}
+.sale-banner::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(17,17,17,.88) 0%,rgba(17,17,17,.65) 45%,rgba(163,18,18,.25) 100%)}
+.sale-banner-text{position:relative;z-index:1;padding:var(--sp-6);max-width:560px}
+.sale-banner-text h2{font-size:clamp(2rem,5vw,3.2rem);margin:0 0 var(--sp-2);color:#fff;text-transform:uppercase}
+.sale-banner-text p{color:#f4f4f5;margin:0 0 var(--sp-4)}
+.sale-eyebrow{text-transform:uppercase;letter-spacing:.1em;font-size:.78rem;font-weight:800;color:#f87171;margin:0 0 var(--sp-2)}
+.sale-strip{background:#111111;color:#fff;border-left:5px solid var(--primary);border-radius:8px;padding:var(--sp-3) var(--sp-4);margin:0 0 var(--sp-4)}
+.sale-strip strong{color:#f87171;text-transform:uppercase;letter-spacing:.03em}
+@media(max-width:640px){
+  .sale-banner{min-height:220px}
+  .sale-banner-text{padding:var(--sp-5)}
+  .price-row{gap:6px}
+}
+.brand-name{font-family:var(--font-head);font-weight:700;letter-spacing:.06em;text-transform:uppercase;background:linear-gradient(90deg,#ff2a2a 0%,#d92323 35%,#7f1d1d 65%,#111111 100%);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;filter:drop-shadow(0 0 6px rgba(255,42,42,.45))}
+.logo .brand-name,#site-header .logo .brand-name,.sidebar .logo .brand-name,.brand-badge .brand-name{color:transparent;-webkit-text-fill-color:transparent}
+.logo{display:inline-flex;align-items:center;background:#ffffff;padding:6px 16px;border-radius:999px;box-shadow:0 0 14px rgba(255,42,42,.55),0 2px 8px rgba(0,0,0,.35)}
+.logo:hover{box-shadow:0 0 20px rgba(255,42,42,.8),0 2px 8px rgba(0,0,0,.35)}
+.brand-badge{display:inline-block;background:#ffffff;padding:6px 16px;border-radius:999px;box-shadow:0 0 14px rgba(255,42,42,.55)}
+.tagline{font-family:var(--font-head);font-size:1.35rem;font-weight:700;letter-spacing:.02em;background:linear-gradient(90deg,#ff2a2a,#d92323 45%,#ffffff);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;filter:drop-shadow(0 0 6px rgba(255,42,42,.45));margin:0 0 var(--sp-3)}
+.tagline-2{font-size:1rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:#fca5a5;margin:0 0 var(--sp-4)}

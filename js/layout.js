@@ -13,7 +13,7 @@ function cartCount(){
   try{ return DB.all('carts').reduce((s,i)=>s+Number(i.qty||0),0); }catch(e){}
   /* Pages without data.js: read the saved demo cart directly. */
   try{
-    const raw = localStorage.getItem('mp_db_v3') || localStorage.getItem('mp_db_v2') || localStorage.getItem('mp_db_v1');
+    const raw = localStorage.getItem('mp_db_v4') || localStorage.getItem('mp_db_v3') || localStorage.getItem('mp_db_v2') || localStorage.getItem('mp_db_v1');
     const db = raw ? JSON.parse(raw) : null;
     return ((db && db.carts) || []).reduce((s,i)=>s+Number(i.qty||0),0);
   }catch(e){ return 0; }
@@ -28,7 +28,7 @@ function renderHeader(){
     ['pricing.html','Pricing'],['login.html','Login']
   ];
   el.innerHTML = '<div class="header-inner container">' +
-    '<a class="logo" href="index.html">Bazaar<span>ia</span></a>' +
+    '<a class="logo" href="index.html"><span class="brand-name">BAZAAR ONE</span></a>' +
     '<nav class="main-nav" id="main-nav" aria-label="Main">' + links.map(l =>
       '<a href="' + l[0] + '"' + (l[0]===page?' class="active" aria-current="page"':'') + '>' + l[1] + '</a>').join('') + '</nav>' +
     '<div class="header-actions">' +
@@ -53,7 +53,7 @@ function renderFooter(){
   if(!el) return;
   el.innerHTML = '<div class="container">' +
     '<div class="footer-grid">' +
-      '<div><h4>Bazaaria</h4><p class="small">A demo marketplace where many sellers sell to many buyers in one big online shop.</p></div>' +
+      '<div><h4 class="brand-badge"><span class="brand-name">BAZAAR ONE</span></h4><p class="small">A demo marketplace where many sellers sell to many buyers in one big online shop.</p></div>' +
       '<div><h4>Shop</h4><p class="small"><a href="shop.html">All products</a><br><a href="cart.html">Cart</a><br><a href="wishlist.html">Wishlist</a></p></div>' +
       '<div><h4>Company</h4><p class="small"><a href="about.html">About</a><br><a href="services.html">Services</a><br><a href="contact.html">Contact</a></p></div>' +
       '<div><h4>SaaS</h4><p class="small"><a href="pricing.html">Pricing</a><br><a href="signup.html">Sign up</a><br><a href="login.html">Login</a><br><a href="app.html">Dashboard</a></p></div>' +
