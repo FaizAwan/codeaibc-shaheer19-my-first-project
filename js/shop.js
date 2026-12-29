@@ -9,6 +9,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const chipsWrap = document.getElementById('cat-chips');
   const countEl = document.getElementById('result-count');
   const featuredMode = !qInput && !catSel; /* home page: no search/filter controls */
+  /* Only categories that actually have active products (no empty chips). */
   const cats = DB.all('categories').filter(c => DB.all('products')
     .some(p => p.status === 'active' && String(p.category) === String(c.id)));
   const params = new URLSearchParams(location.search);
@@ -128,14 +129,20 @@ document.addEventListener('DOMContentLoaded', () => {
     else if (sort === 'price-desc') products.sort((a, b) => minPrice(b) - minPrice(a));
     else if (sort === 'name') products.sort((a, b) => a.name.localeCompare(b.name));
     if (featuredMode) {
-      const picked = [], seenCats = new Set();
-      for (const p of products) {
-        if (picked.length >= 6) break;
-        if (!seenCats.has(String(p.category))) { seenCats.add(String(p.category)); picked.push(p); }
-      }
-      for (const p of products) {
-        if (picked.length >= 6) break;
-        if (!picked.includes(p)) picked.push(p);
+      /* Featured mix across all 12 categories: best discount from each
+         category first, then fill round-robin. Max 12 (one per category). */
+      const byCat = {};
+      products.forEach(p => { (byCat[p.category] = byCat[p.category] || []).push(p); });
+      Object.values(byCat).forEach(list => list.sort((a, b) =>
+        (1 - b.price / (b.oldPrice || b.price)) - (1 - a.price / (a.oldPrice || a.price))));
+      const picked = [];
+      for (let round = 0; picked.length < 12; round++) {
+        let added = false;
+        for (const list of Object.values(byCat)) {
+          if (picked.length >= 12) break;
+          if (list[round]) { picked.push(list[round]); added = true; }
+        }
+        if (!added) break;
       }
       products = picked;
     }

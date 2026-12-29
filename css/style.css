@@ -1,12 +1,12 @@
 /* Hallmark stamp: codeaibc-marketplace-demo */
-/* Critique: orange marketplace palette, honest demo data, no invented metrics */
+/* Critique: black/white/red marketplace palette, honest demo data, no invented metrics */
 :root{
   --ink:#111111; --ink-2:#2b2b2b; --muted:#6b7280; --border:#e4e4e7;
   --bg:#fafafa; --surface:#ffffff; --surface-2:#f4f4f5;
   --primary:#d92323; --primary-dark:#a31212; --primary-soft:#fde8e8;
   --success:#111111; --success-soft:#f4f4f5; --warning:#b91c1c; --warning-soft:#fee2e2;
   --error:#b91c1c; --error-soft:#fee2e2;
-  --radius:10px; --radius-sm:6px; --shadow:0 1px 2px rgba(28,25,23,.06),0 8px 24px rgba(28,25,23,.08);
+  --radius:10px; --radius-sm:6px; --shadow:0 1px 2px rgba(17,17,17,.06),0 8px 24px rgba(17,17,17,.10);
   --font-body:"Source Sans 3",system-ui,sans-serif; --font-head:"Bitter",Georgia,serif;
   --sp-1:4px; --sp-2:8px; --sp-3:12px; --sp-4:16px; --sp-5:24px; --sp-6:32px; --sp-7:48px;
 }
@@ -220,6 +220,7 @@ table{min-width:560px}
   .toast{max-width:none}
 }
 @media print{#site-header,#site-footer{display:none!important}}
+
 /* --- black / white / red theme (2026-12-29) --- */
 #site-header,.site-header{background:#111111;border-bottom:3px solid var(--primary);backdrop-filter:none}
 #site-header .logo{color:#ffffff}
@@ -265,6 +266,7 @@ table{min-width:560px}
 .toast{background:#111111}
 .toast.success{background:#111111}
 .toast.error{background:var(--primary-dark)}
+
 /* --- sale / discount (2026-12-29) --- */
 .price-row{display:flex;align-items:center;gap:var(--sp-2);flex-wrap:wrap}
 .price-now{font-weight:800;color:var(--primary)}
@@ -272,26 +274,35 @@ table{min-width:560px}
 .discount-badge{display:inline-block;background:var(--primary);color:#fff;font-size:.72rem;font-weight:800;letter-spacing:.03em;padding:2px 8px;border-radius:999px;white-space:nowrap}
 .product-thumb{position:relative}
 .thumb-badge{position:absolute;top:10px;left:10px;z-index:3;box-shadow:0 2px 8px rgba(17,17,17,.35)}
-.sale-banner{position:relative;border-radius:14px;overflow:hidden;background:#111111;color:#fff;min-height:260px;display:flex;align-items:center;box-shadow:var(--shadow)}
-.sale-banner img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 30%}
-.sale-banner::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(17,17,17,.88) 0%,rgba(17,17,17,.65) 45%,rgba(163,18,18,.25) 100%)}
-.sale-banner-text{position:relative;z-index:1;padding:var(--sp-6);max-width:560px}
+.sale-banner{position:relative;border-radius:14px;overflow:hidden;background:linear-gradient(90deg,#0a0a0a 0%,#1c0505 55%,#111111 100%);color:#fff;min-height:360px;display:flex;align-items:center;box-shadow:var(--shadow)}
+.sale-banner img{position:absolute;top:0;right:0;width:64%;height:100%;object-fit:cover;object-position:center 18%;filter:brightness(1.14) saturate(1.14) contrast(1.03)}
+.sale-banner::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(8,8,8,.97) 0%,rgba(8,8,8,.88) 34%,rgba(20,4,4,.35) 52%,rgba(0,0,0,0) 68%)}
+.sale-banner-text{position:relative;z-index:1;padding:var(--sp-6);max-width:47%;text-shadow:0 2px 14px rgba(0,0,0,.85),0 1px 3px rgba(0,0,0,.9)}
 .sale-banner-text h2{font-size:clamp(2rem,5vw,3.2rem);margin:0 0 var(--sp-2);color:#fff;text-transform:uppercase}
 .sale-banner-text p{color:#f4f4f5;margin:0 0 var(--sp-4)}
 .sale-eyebrow{text-transform:uppercase;letter-spacing:.1em;font-size:.78rem;font-weight:800;color:#f87171;margin:0 0 var(--sp-2)}
 .sale-strip{background:#111111;color:#fff;border-left:5px solid var(--primary);border-radius:8px;padding:var(--sp-3) var(--sp-4);margin:0 0 var(--sp-4)}
 .sale-strip strong{color:#f87171;text-transform:uppercase;letter-spacing:.03em}
 @media(max-width:640px){
-  .sale-banner{min-height:220px}
+  .sale-banner{min-height:340px;align-items:flex-end}
+  .sale-banner img{width:100%;object-position:center 12%}
+  .sale-banner-text{max-width:100%}
+  .sale-banner::after{background:linear-gradient(0deg,rgba(8,8,8,.92) 0%,rgba(8,8,8,.55) 42%,rgba(0,0,0,0) 72%)}
   .sale-banner-text{padding:var(--sp-5)}
   .price-row{gap:6px}
 }
-.brand-name{font-family:var(--font-head);font-weight:700;letter-spacing:.06em;text-transform:uppercase;background:linear-gradient(90deg,#ff2a2a 0%,#d92323 35%,#7f1d1d 65%,#111111 100%);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;filter:drop-shadow(0 0 6px rgba(255,42,42,.45))}
+
+/* --- BAZAAR ONE brand (2026-12-29): red -> black neon gradient --- */
+.brand-name{font-family:var(--font-head);font-weight:800;letter-spacing:.06em;text-transform:uppercase;background:linear-gradient(90deg,#ff4040 0%,#f10606 32%,#a31212 62%,#3d0505 88%,#140202 100%);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;-webkit-text-stroke:.6px rgba(255,90,90,.45);filter:drop-shadow(0 0 7px rgba(255,30,30,.85)) drop-shadow(0 0 18px rgba(217,35,35,.55))}
 .logo .brand-name,#site-header .logo .brand-name,.sidebar .logo .brand-name,.brand-badge .brand-name{color:transparent;-webkit-text-fill-color:transparent}
-.logo{display:inline-flex;align-items:center;background:#ffffff;padding:6px 16px;border-radius:999px;box-shadow:0 0 14px rgba(255,42,42,.55),0 2px 8px rgba(0,0,0,.35)}
-.logo:hover{box-shadow:0 0 20px rgba(255,42,42,.8),0 2px 8px rgba(0,0,0,.35)}
-.brand-badge{display:inline-block;background:#ffffff;padding:6px 16px;border-radius:999px;box-shadow:0 0 14px rgba(255,42,42,.55)}
+/* No pill: dark neon red -> black logo directly on black header/footer/sidebar, glow keeps it readable */
+.logo{display:inline-flex;align-items:center;background:transparent;padding:2px 0;border-radius:0;box-shadow:none}
+.logo:hover{box-shadow:none}
+.logo:hover .brand-name{filter:drop-shadow(0 0 10px rgba(255,30,30,1)) drop-shadow(0 0 26px rgba(217,35,35,.75))}
+.brand-badge{display:inline-block;background:transparent;padding:2px 0;border-radius:0;box-shadow:none}
+
 .tagline{font-family:var(--font-head);font-size:1.35rem;font-weight:700;letter-spacing:.02em;background:linear-gradient(90deg,#ff2a2a,#d92323 45%,#ffffff);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;filter:drop-shadow(0 0 6px rgba(255,42,42,.45));margin:0 0 var(--sp-3)}
 .tagline-2{font-size:1rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:#fca5a5;margin:0 0 var(--sp-4)}
+/* --- pricing: Most Popular plan (2026-12-29) --- */
 .price-card-popular{position:relative;border:2px solid var(--primary);box-shadow:0 0 18px rgba(217,35,35,.35)}
 .popular-badge{align-self:flex-start;background:var(--primary);color:#fff;font-weight:800;letter-spacing:.04em;text-transform:uppercase}

@@ -13,7 +13,7 @@ function cartCount(){
   try{ return DB.all('carts').reduce((s,i)=>s+Number(i.qty||0),0); }catch(e){}
   /* Pages without data.js: read the saved demo cart directly. */
   try{
-    const raw = localStorage.getItem('mp_db_v5') || localStorage.getItem('mp_db_v4') || localStorage.getItem('mp_db_v3') || localStorage.getItem('mp_db_v2') || localStorage.getItem('mp_db_v1');
+    const raw = localStorage.getItem('mp_db_v7') || localStorage.getItem('mp_db_v6') || localStorage.getItem('mp_db_v5') || localStorage.getItem('mp_db_v4') || localStorage.getItem('mp_db_v3') || localStorage.getItem('mp_db_v2') || localStorage.getItem('mp_db_v1');
     const db = raw ? JSON.parse(raw) : null;
     return ((db && db.carts) || []).reduce((s,i)=>s+Number(i.qty||0),0);
   }catch(e){ return 0; }
