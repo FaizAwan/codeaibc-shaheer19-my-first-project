@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cart - Bazaaria</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bitter:wght@600;700&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="cart.html">
+<header id="site-header"></header>
+<main class="container section">
+  <h1>Cart</h1>
+  <div id="cart-body"></div>
+  <section class="section">
+    <h2>Checkout</h2>
+    <p class="small muted">Demo checkout, no real payment. Placing an order reduces stock, records the commission and creates a shipment.</p>
+    <form id="checkout-form" novalidate>
+      <div class="field"><label for="co-address">Deliver to</label>
+        <select id="co-address"></select></div>
+      <div class="field"><label for="co-coupon">Coupon code (optional)</label>
+        <input id="co-coupon" type="text" placeholder="e.g. WELCOME10"></div>
+      <div class="field"><label for="checkout-total">Total</label>
+        <input id="checkout-total" type="text" value="Rs 0" disabled></div>
+      <button class="btn btn-primary" type="submit">Place order</button>
+    </form>
+  </section>
+</main>
+<footer id="site-footer"></footer>
+<script src="js/data.js"></script>
+<script src="js/modules-a.js"></script>
+<script src="js/modules-b.js"></script>
+<script src="js/layout.js"></script>
+<script src="js/cart.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  const sel = document.getElementById('co-address');
+  sel.innerHTML = DB.all('addresses').map(a => '<option value="' + a.id + '">' + esc(a.label) + ' - ' + esc(a.city) + '</option>').join('');
+});
+</script>
+</body>
+</html>

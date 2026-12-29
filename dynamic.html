@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Do you want to make this DYNAMIC? - Bazaaria</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bitter:wght@600;700&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="dynamic.html">
+<header id="site-header"></header>
+<main class="container section">
+  <h1>Do you want to make this DYNAMIC?</h1>
+  <p>Right now this whole marketplace runs on sample data stored only in this browser (localStorage). That means: every record you create, edit or delete is visible to you alone, data disappears if you clear your browser storage, and it disappears if you open the site from another device or another browser.</p>
+  <p><strong>Do you want to make this DYNAMIC?</strong> The next step is Python and PostgreSQL with real logins, many users and a live server.</p>
+  <div class="card">
+    <h2>What the upgrade gives you</h2>
+    <ul>
+      <li>Real logins: hashed passwords, sessions and roles for buyers, sellers, admins and delivery staff.</li>
+      <li>Many users at the same time: every buyer and seller sees their own data from the same database.</li>
+      <li>A live server: your marketplace keeps running when the browser is closed.</li>
+      <li>Real PostgreSQL storage: orders, stock, payouts and the audit log are stored safely, with backups possible.</li>
+    </ul>
+  </div>
+  <div class="card">
+    <h2>Upgrade steps</h2>
+    <ol>
+      <li>Design the PostgreSQL schema: one table per module (sellers, products, orders, commissions...), with foreign keys and indexes.</li>
+      <li>Build a Python API (Flask or FastAPI) that replaces the functions in data.js with real endpoints: list, get, create, update, remove.</li>
+      <li>Switch the screens to fetch() calls instead of the local store, keeping the same interfaces so no screen needs rewriting.</li>
+      <li>Add real authentication with hashed passwords, a role switcher tied to the database, and server-side permission checks.</li>
+      <li>Move the checkout, stock, commission and payout logic to the server so it stays correct for many users at once.</li>
+      <li>Publish the Python app on the CodeAIBC server, then export your current JSON data with the Export button and import it into the database once.</li>
+    </ol>
+  </div>
+  <p class="small muted">This page is only an explanation. Nothing changes until you ask for the upgrade.</p>
+</main>
+<footer id="site-footer"></footer>
+<script src="js/layout.js"></script>
+</body>
+</html>

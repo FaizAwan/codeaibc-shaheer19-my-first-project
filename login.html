@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Login - Bazaaria</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bitter:wght@600;700&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="login.html">
+<header id="site-header"></header>
+<main class="container section">
+  <h1>Login</h1>
+  <p class="small muted">Demo only. No real password is stored or checked. Any email and a short password work, and the role switcher chooses which dashboard opens.</p>
+  <form id="login-form" class="card" novalidate style="max-width:440px">
+    <div class="field"><label for="l-email">Email *</label><input id="l-email" type="email"></div>
+    <div class="field"><label for="l-pass">Password (demo) *</label><input id="l-pass" type="password"></div>
+    <div class="field"><label for="l-role">Role</label>
+      <select id="l-role">
+        <option value="admin">Admin</option>
+        <option value="seller">Seller</option>
+        <option value="buyer">Buyer</option>
+        <option value="delivery">Delivery</option>
+        <option value="superadmin">Super admin</option>
+      </select></div>
+    <button class="btn btn-primary" type="submit">Log in (demo)</button>
+    <p class="small muted" style="margin-top:var(--sp-3)">New here? <a href="signup.html">Sign up</a></p>
+  </form>
+</main>
+<footer id="site-footer"></footer>
+<script src="js/layout.js"></script>
+<script src="js/auth.js"></script>
+</body>
+</html>

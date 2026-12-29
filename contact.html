@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Contact - Bazaaria</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bitter:wght@600;700&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="contact.html">
+<header id="site-header"></header>
+<main class="container section">
+  <h1>Contact us</h1>
+  <p class="small muted">This demo form saves a message into the Contact messages module in your browser.</p>
+  <form id="contact-form" novalidate>
+    <div class="field"><label for="c-name">Name *</label><input id="c-name" type="text"><span class="error" id="c-name-err"></span></div>
+    <div class="field"><label for="c-email">Email *</label><input id="c-email" type="email"><span class="error" id="c-email-err"></span></div>
+    <div class="field"><label for="c-subject">Subject *</label><input id="c-subject" type="text"><span class="error" id="c-subject-err"></span></div>
+    <div class="field"><label for="c-body">Message *</label><textarea id="c-body"></textarea><span class="error" id="c-body-err"></span></div>
+    <button class="btn btn-primary" type="submit">Send message</button>
+  </form>
+</main>
+<footer id="site-footer"></footer>
+<script src="js/data.js"></script>
+<script src="js/modules-a.js"></script>
+<script src="js/modules-b.js"></script>
+<script src="js/layout.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  document.getElementById('contact-form').addEventListener('submit', e => {
+    e.preventDefault();
+    const f = { name:'c-name', email:'c-email', subject:'c-subject', body:'c-body' };
+    let ok = true;
+    Object.entries(f).forEach(([k,id]) => {
+      const el = document.getElementById(id);
+      const err = document.getElementById(id + '-err');
+      err.textContent = '';
+      const v = el.value.trim();
+      if (!v) { err.textContent = 'This field is required.'; ok = false; }
+      if (v && k === 'email' && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v)) { err.textContent = 'Enter a valid email.'; ok = false; }
+    });
+    if (!ok) return;
+    DB.create('messages', {
+      name: document.getElementById('c-name').value.trim(),
+      email: document.getElementById('c-email').value.trim(),
+      subject: document.getElementById('c-subject').value.trim(),
+      body: document.getElementById('c-body').value.trim(),
+      status: 'new'
+    });
+    e.target.reset();
+    toast('Message saved to the Contact messages module.', 'success');
+  });
+});
+</script>
+</body>
+</html>

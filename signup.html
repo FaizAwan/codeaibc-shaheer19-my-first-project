@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sign up - Bazaaria</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bitter:wght@600;700&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="signup.html">
+<header id="site-header"></header>
+<main class="container section">
+  <h1>Sign up</h1>
+  <p class="small muted">Demo only. Nothing real is collected: the name, email and role are just used to open the demo dashboard.</p>
+  <form id="signup-form" class="card" novalidate style="max-width:440px">
+    <div class="field"><label for="s-name">Name *</label><input id="s-name" type="text"></div>
+    <div class="field"><label for="s-email">Email *</label><input id="s-email" type="email"></div>
+    <div class="field"><label for="s-role">Role</label>
+      <select id="s-role">
+        <option value="buyer">Buyer</option>
+        <option value="seller">Seller</option>
+        <option value="admin">Admin</option>
+        <option value="delivery">Delivery</option>
+      </select></div>
+    <div class="field"><label for="s-pass">Password (demo) *</label><input id="s-pass" type="password"></div>
+    <button class="btn btn-primary" type="submit">Create demo account</button>
+    <p class="small muted" style="margin-top:var(--sp-3)">Already have one? <a href="login.html">Log in</a></p>
+  </form>
+</main>
+<footer id="site-footer"></footer>
+<script src="js/layout.js"></script>
+<script src="js/auth.js"></script>
+</body>
+</html>
