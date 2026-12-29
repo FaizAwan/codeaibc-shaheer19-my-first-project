@@ -10,7 +10,13 @@ function toast(msg, type){
   setTimeout(() => el.remove(), 4000);
 }
 function cartCount(){
-  try{ return DB.all('carts').reduce((s,i)=>s+i.qty,0); }catch(e){ return 0; }
+  try{ return DB.all('carts').reduce((s,i)=>s+Number(i.qty||0),0); }catch(e){}
+  /* Pages without data.js: read the saved demo cart directly. */
+  try{
+    const raw = localStorage.getItem('mp_db_v3') || localStorage.getItem('mp_db_v2') || localStorage.getItem('mp_db_v1');
+    const db = raw ? JSON.parse(raw) : null;
+    return ((db && db.carts) || []).reduce((s,i)=>s+Number(i.qty||0),0);
+  }catch(e){ return 0; }
 }
 function renderHeader(){
   const el = document.getElementById('site-header');
@@ -23,10 +29,11 @@ function renderHeader(){
   ];
   el.innerHTML = '<div class="header-inner container">' +
     '<a class="logo" href="index.html">Bazaar<span>ia</span></a>' +
-    '<nav class="main-nav" id="main-nav">' + links.map(l =>
-      '<a href="' + l[0] + (l[0]===page?' class="active"':'') + '">' + l[1] + '</a>').join('') + '</nav>' +
+    '<nav class="main-nav" id="main-nav" aria-label="Main">' + links.map(l =>
+      '<a href="' + l[0] + '"' + (l[0]===page?' class="active" aria-current="page"':'') + '>' + l[1] + '</a>').join('') + '</nav>' +
     '<div class="header-actions">' +
-      '<a class="btn btn-primary" href="dynamic.html">Do you want to make this DYNAMIC?</a>' +
+      '<a class="cart-link" href="wishlist.html" aria-label="Wishlist">' +
+        '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 21s-7-4.5-9.5-9C.9 8.9 2.6 5 6 5c2 0 3.4 1.1 6 3.4C14.6 6.1 16 5 18 5c3.4 0 5.1 3.9 3.5 7C19 16.5 12 21 12 21z"/></svg></a>' +
       '<a class="cart-link" href="cart.html" aria-label="Cart">' +
         '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 3h2l2 12h10l2-8H6"/><circle cx="9" cy="20" r="1.5"/><circle cx="17" cy="20" r="1.5"/></svg>' +
         '<span class="cart-count" id="cart-count">' + cartCount() + '</span></a>' +
@@ -54,15 +61,8 @@ function renderFooter(){
     '<p class="footer-note">Demo project for CodeAIBC. All data is sample data stored in this browser only. No real passwords or card details are collected.</p>' +
   '</div>';
 }
-function renderDynamicBanner(){
-  const el = document.getElementById('dynamic-banner');
-  if(!el) return;
-  el.innerHTML = '<div class="demo-banner"><strong>Do you want to make this DYNAMIC?</strong>' +
-    '<span class="small">Right now the data lives only in this browser.</span>' +
-    '<a class="btn btn-primary" href="dynamic.html">See how to upgrade</a></div>';
-}
 document.addEventListener('DOMContentLoaded', () => {
-  renderHeader(); renderFooter(); renderDynamicBanner();
+  renderHeader(); renderFooter();
   if(!document.querySelector('.toast-wrap')){
     const w = document.createElement('div'); w.className = 'toast-wrap';
     document.body.appendChild(w);

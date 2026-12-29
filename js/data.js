@@ -1,6 +1,6 @@
 /* Data layer: single place to swap localStorage for a real API later. */
 const DB = (() => {
-  const KEY = 'mp_db_v1';
+  const KEY = 'mp_db_v3';
   const PROTECTED = ['orders','returns','refunds','commissions','payouts','auditlog','subscriptions','subpayments'];
   const READONLY = ['auditlog'];
   let db = null;
@@ -51,7 +51,7 @@ const DB = (() => {
   function nextId(mod) { db.seq[mod] = (db.seq[mod]||0)+1; return db.seq[mod]; }
   function create(mod, obj) {
     const row = Object.assign({}, obj, { id: nextId(mod), created_at: now(), updated_at: now() });
-    db[mod].push(row);
+    (db[mod] = db[mod] || []).push(row);
     audit('create', mod, 'record ' + row.id);
     save();
     return row;
@@ -104,7 +104,7 @@ const DB = (() => {
 
   /* --- stock helpers --- */
   function findInventory(variantId) {
-    return db.inventory.find(iv => iv.variant === Number(variantId) || iv.variant === String(variantId));
+        return db.inventory.find(iv => String(iv.variant) === String(variantId));
   }
   function restoreStock(order) {
     (order.items||[]).forEach(it => {
@@ -129,7 +129,7 @@ const DB = (() => {
       if (!v) return { ok:false, error:'Variant not found.' };
       const inv = findInventory(v.id);
       if (inv && inv.stock < it.qty) return { ok:false, error:'Not enough stock for ' + v.sku + '.' };
-      norm.push({ variant: v.id, product: v.product, name: v.name, qty: it.qty, price: v.price });
+            norm.push({ variant: v.id, product: Number(v.product), name: v.name, qty: it.qty, price: v.price });
       total += v.price * it.qty;
     }
     let discount = 0;
@@ -206,38 +206,69 @@ const DB = (() => {
     push('verifications',{seller:2,doc:'CNIC',doc_number:'35201-XXXXXXX-2',status:'approved',notes:'Documents clear'});
     push('verifications',{seller:3,doc:'CNIC',doc_number:'35201-XXXXXXX-3',status:'pending',notes:'Waiting for review'});
     push('verifications',{seller:4,doc:'Business license',doc_number:'BL-0099',status:'pending',notes:'Under review'});
-    push('shops',{seller:1,name:'Sara Home Store',city:'Lahore',description:'Kitchen and home goods',rating:4.6});
-    push('shops',{seller:2,name:'Ahmed Traders',city:'Karachi',description:'Wholesale general goods',rating:4.2});
-    push('shops',{seller:3,name:'Hina Collection',city:'Islamabad',description:'Clothing and fashion',rating:4.8});
-    push('shops',{seller:4,name:'Kashif Tech',city:'Multan',description:'Electronics and accessories',rating:4.0});
+    push('shops',{seller:1,name:'Sara Home Store',city:'Lahore',description:'Bakeware, kitchen appliances and cookware',rating:4.6});
+    push('shops',{seller:2,name:'Ahmed Traders',city:'Karachi',description:'Home, dining and living essentials',rating:4.2});
+    push('shops',{seller:3,name:'Hina Collection',city:'Islamabad',description:'Fashion, footwear and accessories',rating:4.8});
+    push('shops',{seller:4,name:'Kashif Tech',city:'Multan',description:'Electronics, audio and mobile accessories',rating:4.0});
     push('categories',{name:'Home & Kitchen',parent:''});
     push('categories',{name:'Electronics',parent:''});
     push('categories',{name:'Fashion',parent:''});
     push('categories',{name:'Bakeware',parent:'Home & Kitchen'});
     push('categories',{name:'Mobile Accessories',parent:'Electronics'});
-    push('categories',{name:'Men Shoes',parent:'Fashion'});
+    push('categories',{name:'Footwear',parent:'Fashion'});
+    push('categories',{name:'Kitchen Appliances',parent:'Home & Kitchen'});
+    push('categories',{name:'Audio',parent:'Electronics'});
+    push('categories',{name:'Home Living',parent:''});
     push('brands',{name:'Bakelover',country:'Pakistan'});
     push('brands',{name:'Soundmax',country:'Pakistan'});
     push('brands',{name:'UrbanStep',country:'Pakistan'});
     push('brands',{name:'Glow',country:'Pakistan'});
     push('brands',{name:'Techfirst',country:'Pakistan'});
-    push('products',{shop:1,name:'Nonstick Baking Tray',category:4,brand:1,seller:1,price:1450,description:'36cm nonstick tray, even heating',status:'active'});
-    push('products',{shop:1,name:'Silicone Cupcake Mould',category:4,brand:1,seller:1,price:890,description:'12 cups, oven safe',status:'active'});
-    push('products',{shop:2,name:'Stainless Kettle 2L',category:1,brand:4,seller:2,price:2350,description:'Whistle cap kettle, gas safe',status:'active'});
-    push('products',{shop:2,name:'Bamboo Cutting Board',category:1,brand:4,seller:2,price:1100,description:'Large bamboo board',status:'active'});
-    push('products',{shop:4,name:'Wireless Earbuds S20',category:2,brand:5,seller:4,price:3200,description:'Bluetooth 5.3, 20h battery',status:'active'});
-    push('products',{shop:4,name:'65W USB-C Charger',category:5,brand:5,seller:4,price:2600,description:'GaN fast charger',status:'active'});
-    push('products',{shop:3,name:'Men Running Shoes',category:6,brand:3,seller:3,price:4200,description:'Light mesh runner',status:'active'});
-    push('products',{shop:3,name:'Cotton T-Shirt Pack',category:3,brand:3,seller:3,price:1800,description:'Pack of 2, 100% cotton',status:'active'});
+    push('brands',{name:'HomeNest',country:'Pakistan'});
+    push('brands',{name:'Threadora',country:'Pakistan'});
+    push('products',{shop:1,name:'Nonstick Baking Tray',category:4,brand:1,seller:1,price:1450,description:'36cm carbon-steel tray with nonstick coating for even browning',status:'active',image:'https://static.sinsay.com/media/catalog/product/4/7/471HG-90X-052-1-1199372.jpg'});
+    push('products',{shop:1,name:'Silicone Cupcake Mould',category:4,brand:1,seller:1,price:890,description:'Food-grade silicone, 12 cups, oven safe with flexible release',status:'active',image:'https://shop.fatdaddios.com/cdn/shop/files/SMF-023_01_fatdaddios.jpg?v=1701294582&width=1680'});
+    push('products',{shop:2,name:'Stainless Kettle 2L',category:1,brand:6,seller:2,price:2350,description:'2L stainless steel stovetop kettle with whistle cap, gas safe',status:'active',image:'https://cdn.ecommercedns.uk/files/4/228484/5/48297465/hw784-03.jpg'});
+    push('products',{shop:2,name:'Bamboo Cutting Board',category:1,brand:6,seller:2,price:1100,description:'Large natural bamboo board, knife-friendly and easy to clean',status:'active',image:'https://m.media-amazon.com/images/I/712It-lpzFL.jpg'});
+    push('products',{shop:4,name:'Wireless Earbuds S20',category:8,brand:2,seller:4,price:3200,description:'Bluetooth 5.3, clear calls, up to 20 hours with charging case',status:'active',image:'https://i.ebayimg.com/images/g/BDkAAOSw1Tdk4APG/s-l1600.jpg'});
+    push('products',{shop:4,name:'65W USB-C Charger',category:5,brand:5,seller:4,price:2600,description:'65W GaN fast charger, USB-C, charges phones and laptops',status:'active',image:'https://flierdevelopers.com/wp-content/uploads/2019/05/pd-fast-charger-interchangeable-plug-1.jpg'});
+    push('products',{shop:3,name:'Men Running Shoes',category:6,brand:3,seller:3,price:4200,description:'Lightweight mesh upper, cushioned sole for daily runs',status:'active',image:'https://www.procur.in/api/uploads/products/20260905/ac6c073d-d68a-4dfb-bdc2-951bfeb82d4b.png'});
+    push('products',{shop:3,name:'Cotton T-Shirt Pack',category:3,brand:7,seller:3,price:1800,description:'Pack of 2, 100% combed cotton, regular fit',status:'active',image:'https://image.hm.com/assets/hm/2b/b6/2bb6e6df04d9a9cfdd881ca24905f2891f5cae49.jpg'});
+    push('products',{shop:1,name:'Electric Hand Mixer',category:7,brand:6,seller:1,price:4500,description:'5 speeds plus turbo, stainless steel beaters and dough hooks',status:'active',image:'https://n.nordstrommedia.com/it/d26410be-b5d3-4735-bd9b-9ef184017c15.jpeg'});
+    push('products',{shop:2,name:'Ceramic Dinner Set 16pc',category:1,brand:6,seller:2,price:6800,description:'16-piece ceramic set, service for 4, chip-resistant glaze',status:'active',image:'https://img.kwcdn.com/product/fancy/3ea4d502-09fa-4f9e-90da-3789aa499f06.jpg'});
+    push('products',{shop:1,name:'Nonstick Frying Pan 28cm',category:1,brand:6,seller:1,price:2950,description:'28cm nonstick pan, induction ready, cool-touch handle',status:'active',image:'https://cdn.leroymerlin.com.br/products/frigideira_expert_pro_32cm_4_l_brinox_32_x_6_cm_4_l_null_1567325675_2fa4_original.png'});
+    push('products',{shop:4,name:'Bluetooth Speaker Mini',category:8,brand:2,seller:4,price:5400,description:'Compact Bluetooth speaker, deep bass, 12h playtime, splash proof',status:'active',image:'https://assets.dc-onesource.com/5/5/552d2c315963f24bd3cc785c07360d6b.jpg'});
+    push('products',{shop:4,name:'Smart Watch Fit',category:2,brand:5,seller:4,price:7900,description:'Heart-rate and sleep tracking, 7-day battery, water resistant',status:'active',image:'https://ajg.im/img/produtos/3/E_09316-3.webp'});
+    push('products',{shop:4,name:'Braided USB-C Cable 2m',category:5,brand:5,seller:4,price:950,description:'2m nylon-braided USB-C cable, 60W fast charging',status:'active',image:'https://goods-photos.static1-sima-land.com/items/8158890/3/700-nw.jpg'});
+    push('products',{shop:4,name:'Aluminium Phone Stand',category:5,brand:5,seller:4,price:1250,description:'Adjustable aluminium desk stand, foldable, fits all phones',status:'active',image:'https://m.media-amazon.com/images/I/71GSmGz1DZL.jpg'});
+    push('products',{shop:3,name:'Women Leather Handbag',category:3,brand:7,seller:3,price:3800,description:'Tote style, zip closure, inner pocket, fits daily essentials',status:'active',image:'https://ae01.alicdn.com/kf/HTB1n_3TNFXXXXbIXpXXq6xXFXXX4/Luxury-Womens-Leather-Tote-Handbags-Fashion-Vintage-Tote-Shoulder-Bag-Popular-Best-Designer-Handbags-Outlet.jpg'});
+    push('products',{shop:3,name:'Men Denim Jacket',category:3,brand:7,seller:3,price:5600,description:'Classic fit washed blue denim, button front, chest pockets',status:'active',image:'https://www.urbanofashion.com/cdn/shop/files/jakt-denim-mblue-2.jpg?v=1761624546'});
+    push('products',{shop:2,name:'Sports Water Bottle 1L',category:1,brand:6,seller:2,price:850,description:'1L BPA-free sports bottle, leak-proof flip cap',status:'active',image:'https://p.globalsources.com/IMAGES/PDT/B5788680928/Reusable-Sports-Water-Bottle.jpg'});
+    push('products',{shop:2,name:'LED Desk Lamp',category:9,brand:4,seller:2,price:3200,description:'LED desk lamp, 3 light modes, flexible arm, USB powered',status:'active',image:'https://www.zenlap.eu/media/catalog/product/cache/355dd5a7371ce9532e422822703fc608/l/a/lam-mullight-01.jpg'});
+    push('products',{shop:4,name:'Wireless Mouse',category:2,brand:5,seller:4,price:2100,description:'2.4GHz wireless mouse, silent clicks, ergonomic shape',status:'active',image:'https://www.sdelki.ru/proposal_photos/13544649/original.jpg'});
+    push('products',{shop:1,name:'Digital Air Fryer 4L',category:7,brand:6,seller:1,price:12500,description:'4L digital air fryer, oil-free cooking, touch panel, dishwasher-safe basket',status:'active',image:'https://i.ebayimg.com/images/g/M34AAOSwNipkiTBa/s-l1200.jpg'});
+    push('products',{shop:4,name:'Noise Cancelling Headphones',category:8,brand:2,seller:4,price:8900,description:'Active noise cancelling, 40h battery, Bluetooth 5.3, foldable',status:'active',image:'https://p.globalsources.com/IMAGES/PDT/B6082984560/anc-headphone.jpg'});
+    push('products',{shop:3,name:'Men Casual Sneakers',category:6,brand:3,seller:3,price:4800,description:'Breathable knit upper, cushioned sole, everyday comfort',status:'active',image:'https://imagescdn.pantaloons.com/img/app/product/1/1196703-25178315.jpg'});
+    push('products',{shop:2,name:'Cotton Bed Sheet Set',category:9,brand:4,seller:2,price:3400,description:'Soft cotton bed sheet set with 2 pillow covers, fade resistant',status:'active',image:'https://m.media-amazon.com/images/I/41k9C+ZxlaL._SL500_.jpg'});
     const variants = [
-      ['1','TRAY-36','36cm',1450],['2','MOULD-12','12 cups',890],
-      ['3','KET-2L','2 Litre',2350],['4','BOARD-L','Large',1100],
-      ['5','S20-BLK','Black',3200],['5','S20-WHT','White',3200],
-      ['6','CHG-65W','65W',2600],['7','SHOE-M42','Size 42',4200],
-      ['7','SHOE-M43','Size 43',4200],['8','TEE-M','Medium',1800],['8','TEE-L','Large',1800]
+      [1,'TRAY-36','36cm',1450],[2,'MOULD-12','12 cups',890],
+      [3,'KET-2L','2 Litre',2350],[4,'BOARD-L','Large',1100],
+      [5,'S20-BLK','Black',3200],[5,'S20-WHT','White',3200],
+      [6,'CHG-65W','65W',2600],[7,'SHOE-M42','Size 42',4200],
+      [7,'SHOE-M43','Size 43',4200],[8,'TEE-M','Medium',1800],[8,'TEE-L','Large',1800],
+      [9,'MIX-5S','5 Speed',4500],[10,'DIN-WHT','White',6800],[10,'DIN-BLK','Black',6800],
+      [11,'PAN-28','28cm',2950],[12,'SPK-BLK','Black',5400],[12,'SPK-RED','Red',5400],
+      [13,'WATCH-FIT','Black strap',7900],[14,'CAB-1M','1 metre',750],[14,'CAB-2M','2 metre',950],
+      [15,'STAND-ALU','Silver',1250],[16,'BAG-BRN','Brown',3800],[16,'BAG-BLK','Black',3800],
+      [17,'JKT-M','Medium',5600],[17,'JKT-L','Large',5600],[18,'BOT-1L','1 Litre',850],
+      [19,'LAMP-LED','White light',3200],[20,'MSE-BLK','Black',2100],[20,'MSE-WHT','White',2100],
+      [21,'FRY-4L','4 Litre',12500],[21,'FRY-55L','5.5 Litre',14900],
+      [22,'ANC-BLK','Black',8900],[22,'ANC-WHT','White',8900],
+      [23,'SNK-42','Size 42',4800],[23,'SNK-43','Size 43',4800],
+      [24,'SHT-SGL','Single',3400],[24,'SHT-DBL','Double',4600]
     ];
     variants.forEach(v => push('variants',{product:v[0],sku:v[1],name:v[2],price:v[3]}));
-    for (let i=1;i<=11;i++) push('inventory',{variant:i,branch:i%2?1:2,stock:20+i,reorder:5});
+    for (let i=1;i<=37;i++) push('inventory',{variant:i,branch:i%2?1:2,stock:20+i,reorder:5});
     push('branches',{name:'Main Warehouse',city:'Lahore',phone:'042-111222333',manager:'Umar'});
     push('branches',{name:'South Branch',city:'Karachi',phone:'021-555666777',manager:'Zainab'});
     push('buyers',{name:'Bilal Buyer',email:'bilal@demo.pk',phone:'0311-9998887',joined:'2025-04-01'});
@@ -246,10 +277,6 @@ const DB = (() => {
     push('addresses',{buyer:1,label:'Home',line1:'House 12, Street 4',city:'Lahore',phone:'0311-9998887'});
     push('addresses',{buyer:2,label:'Office',line1:'Suite 5, Mall Road',city:'Lahore',phone:'0312-8887776'});
     push('addresses',{buyer:3,label:'Home',line1:'Flat 9, Block B',city:'Karachi',phone:'0313-7776665'});
-    push('wishlist',{buyer:1,product:5,added:'2025-06-01'});
-    push('wishlist',{buyer:2,product:1,added:'2025-06-03'});
-    push('carts',{buyer:1,product:3,variant:3,qty:1});
-    push('carts',{buyer:2,product:5,variant:5,qty:2});
     push('orders',{order_no:'ORD-00001',buyer:1,address:1,date:'2025-06-05 10:30',status:'delivered',total:2350,discount:0,items:[{variant:3,product:3,name:'2 Litre',qty:1,price:2350}],commission_id:1,note:''});
     push('orders',{order_no:'ORD-00002',buyer:2,address:2,date:'2025-06-08 14:05',status:'delivered',total:6400,discount:0,items:[{variant:5,product:5,name:'Black',qty:2,price:3200}],commission_id:2,note:''});
     push('orders',{order_no:'ORD-00003',buyer:3,address:3,date:'2025-06-12 09:15',status:'shipped',total:4200,discount:0,items:[{variant:8,product:7,name:'Size 42',qty:1,price:4200}],commission_id:3,note:''});
@@ -295,6 +322,9 @@ const DB = (() => {
     push('subpayments',{subscription:1,tenant:1,amount:6000,method:'bank transfer',date:'2025-06-01',status:'paid'});
     push('subpayments',{subscription:2,tenant:2,amount:6000,method:'card',date:'2025-05-01',status:'paid'});
     push('auditlog',{time:'2025-06-01 09:00',user:'system',action:'seed',module:'system',detail:'Demo data loaded'});
+    /* New visitors start with an empty cart and wishlist. */
+    d.carts = d.carts || [];
+    d.wishlist = d.wishlist || [];
     return d;
   }
 

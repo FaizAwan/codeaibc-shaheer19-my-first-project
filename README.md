@@ -15,3 +15,5 @@ Open `index.html` in a browser. Data lives in your browser only; use Export JSON
 
 ## How to run (Python + PostgreSQL next step)
 Ask for the upgrade: schema.sql plus a Flask/FastAPI app with real logins will be added.
+
+Update note: demo data now seeds under localStorage key `mp_db_v3`; new visitors start with an empty cart and wishlist, and the dashboard/admin pages require the demo login.

@@ -4,6 +4,12 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Bazaaria - Demo Online Marketplace</title>
+<meta name="theme-color" content="#111111">
+<meta name="description" content="Bazaaria is a demo online marketplace where verified sellers open shops and buyers order, track and review products. Sample data runs in your browser.">
+<meta property="og:title" content="Bazaaria - Demo Online Marketplace">
+<meta property="og:description" content="Bazaaria is a demo online marketplace where verified sellers open shops and buyers order, track and review products. Sample data runs in your browser.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23111111'/%3E%3Ctext x='32' y='44' font-family='Georgia,serif' font-size='36' font-weight='700' fill='%23ffffff' text-anchor='middle'%3EB%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Bitter:wght@600;700&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/style.css">
@@ -12,20 +18,41 @@
 <header id="site-header"></header>
 <main>
   <section class="hero">
-    <div class="container">
-      <h1>Many sellers, many buyers, one big online shop</h1>
-      <p>Bazaaria is a demo marketplace where verified sellers open shops, list products with variants, and buyers order, track and review them. This preview runs on sample data stored in your browser.</p>
-      <div class="actions">
-        <a class="btn btn-primary" href="shop.html">Shop the demo</a>
-        <a class="btn" href="app.html">Open the dashboard</a>
+    <div class="container hero-grid">
+      <div>
+        <p class="eyebrow">Demo marketplace · Sample data in your browser</p>
+        <h1>Many sellers, many buyers, one big online shop</h1>
+        <p>Bazaaria is a demo marketplace where verified sellers open shops, list products with variants, and buyers order, track and review them. This preview runs on sample data stored in your browser.</p>
+        <div class="actions">
+          <a class="btn btn-primary" href="shop.html">Shop the demo</a>
+          <a class="btn" href="signup.html">Start selling</a>
+        </div>
+        <ul class="trust-points">
+          <li>Verified seller shops</li>
+          <li>Order tracking &amp; returns</li>
+          <li>Coupons, reviews &amp; payouts</li>
+        </ul>
+      </div>
+      <div class="hero-panel" aria-hidden="true">
+        <div class="hero-panel-card"><span>Shops</span><strong>Verified sellers</strong></div>
+        <div class="hero-panel-card"><span>Orders</span><strong>Stock stays correct</strong></div>
+        <div class="hero-panel-card"><span>Money</span><strong>Commission &amp; payouts</strong></div>
       </div>
     </div>
   </section>
-  <div id="dynamic-banner" class="container section"></div>
+  <section class="section section-tight">
+    <div class="container">
+      <h2>Browse by category</h2>
+      <div class="chip-row" id="home-cat-chips" role="navigation" aria-label="Product categories">
+        <a class="chip" href="shop.html">All products</a>
+      </div>
+    </div>
+  </section>
   <section class="section">
     <div class="container">
-      <h2>Featured products</h2>
-      <p class="small muted">From the demo data in this browser.</p>
+      <div class="section-head"><div><h2>Featured products</h2>
+      <p class="small muted">From the demo data in this browser.</p></div>
+      <a class="btn" href="shop.html">View all products</a></div>
       <div class="grid grid-3" id="product-grid"></div>
     </div>
   </section>

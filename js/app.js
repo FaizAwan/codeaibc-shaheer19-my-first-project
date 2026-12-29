@@ -4,6 +4,12 @@ const App = {
   init(){
     if (document.body.dataset.scope === 'platform') this.scope = 'platform';
     this.renderSidebar();
+    const label = document.getElementById('session-label');
+    if (label) {
+      const user = sessionStorage.getItem('mp_user') || 'demo';
+      const role = sessionStorage.getItem('mp_role') || (this.scope === 'platform' ? 'superadmin' : 'tenant');
+      label.textContent = 'Signed in as ' + user + ' (' + role + ')';
+    }
     window.addEventListener('hashchange', () => this.route());
     document.getElementById('menu-btn').addEventListener('click', () =>
       document.getElementById('sidebar').classList.toggle('open'));
@@ -62,9 +68,6 @@ const App = {
     const disputes = DB.all('disputes').filter(d => d.status === 'open').length;
     const recent = DB.list('orders', { perPage: 5 }).rows;
     document.getElementById('screen').innerHTML =
-      '<div class="demo-banner"><strong>Do you want to make this DYNAMIC?</strong>' +
-      '<span class="small">All data is sample data, saved only in this browser.</span>' +
-      '<a class="btn btn-primary" href="dynamic.html">See how to upgrade</a></div>' +
       '<h1>Dashboard</h1><p class="small muted">All figures are calculated from the demo data.</p>' +
       '<div class="kpi-grid">' +
         '<div class="kpi"><div class="num">' + orders.length + '</div><div class="small muted">Orders</div></div>' +
