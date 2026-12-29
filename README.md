@@ -1,4 +1,4 @@
-# Bazaaria - Demo Online Marketplace
+# BAZAAR ONE - Demo Online Marketplace
 
 Front-end only demo (HTML, CSS, JavaScript). Open `index.html` by double-clicking it, no server needed.
 

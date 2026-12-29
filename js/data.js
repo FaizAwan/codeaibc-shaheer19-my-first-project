@@ -1,6 +1,6 @@
 /* Data layer: single place to swap localStorage for a real API later. */
 const DB = (() => {
-  const KEY = 'mp_db_v4';
+  const KEY = 'mp_db_v5';
   const PROTECTED = ['orders','returns','refunds','commissions','payouts','auditlog','subscriptions','subpayments'];
   const READONLY = ['auditlog'];
   let db = null;
@@ -314,13 +314,13 @@ const DB = (() => {
     push('settings',{key:'currency',value:'PKR'});
     push('tenants',{name:'BAZAAR ONE Demo',plan:2,status:'active',owner:'Demo Admin'});
     push('tenants',{name:'Glow Marketplace',plan:1,status:'active',owner:'Hina'});
-    push('plans',{name:'Starter',price:6000,features:'10 sellers, 200 products, basic reports',active:true});
-    push('plans',{name:'Growth',price:6000,features:'Unlimited sellers, payouts, disputes',active:true});
-    push('plans',{name:'Enterprise',price:6000,features:'Multi branch, API access, audit log',active:true});
+    push('plans',{name:'Starter',price:3999,features:'10 sellers, 200 products, basic reports, standard support'});
+  push('plans',{name:'Growth',price:6999,features:'Unlimited sellers, payouts, disputes, advanced reports, priority support'});
+  push('plans',{name:'Enterprise',price:10999,features:'Multi branch, API access, audit log, dedicated manager'});
     push('subscriptions',{tenant:1,plan:2,start:'2025-06-01',end:'2025-07-01',status:'active'});
     push('subscriptions',{tenant:2,plan:1,start:'2025-05-01',end:'2025-06-01',status:'active'});
-    push('subpayments',{subscription:1,tenant:1,amount:6000,method:'bank transfer',date:'2025-06-01',status:'paid'});
-    push('subpayments',{subscription:2,tenant:2,amount:6000,method:'card',date:'2025-05-01',status:'paid'});
+    push('subpayments',{subscription:1,amount:6999,method:'Bank transfer',status:'paid',date:'2026-12-01'});
+  push('subpayments',{subscription:2,amount:3999,method:'Card',status:'paid',date:'2026-12-03'});
     push('auditlog',{time:'2025-06-01 09:00',user:'system',action:'seed',module:'system',detail:'Demo data loaded'});
     /* New visitors start with an empty cart and wishlist. */
     d.carts = d.carts || [];

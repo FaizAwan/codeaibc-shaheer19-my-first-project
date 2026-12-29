@@ -293,3 +293,5 @@ table{min-width:560px}
 .brand-badge{display:inline-block;background:#ffffff;padding:6px 16px;border-radius:999px;box-shadow:0 0 14px rgba(255,42,42,.55)}
 .tagline{font-family:var(--font-head);font-size:1.35rem;font-weight:700;letter-spacing:.02em;background:linear-gradient(90deg,#ff2a2a,#d92323 45%,#ffffff);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;filter:drop-shadow(0 0 6px rgba(255,42,42,.45));margin:0 0 var(--sp-3)}
 .tagline-2{font-size:1rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:#fca5a5;margin:0 0 var(--sp-4)}
+.price-card-popular{position:relative;border:2px solid var(--primary);box-shadow:0 0 18px rgba(217,35,35,.35)}
+.popular-badge{align-self:flex-start;background:var(--primary);color:#fff;font-weight:800;letter-spacing:.04em;text-transform:uppercase}
