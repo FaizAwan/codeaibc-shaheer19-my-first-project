@@ -306,3 +306,5 @@ table{min-width:560px}
 /* --- pricing: Most Popular plan (2026-12-29) --- */
 .price-card-popular{position:relative;border:2px solid var(--primary);box-shadow:0 0 18px rgba(217,35,35,.35)}
 .popular-badge{align-self:flex-start;background:var(--primary);color:#fff;font-weight:800;letter-spacing:.04em;text-transform:uppercase}
+/* logo lighten (2026-12-30): ONE readable on black */
+.brand-name{background:linear-gradient(90deg,#ff5a5a 0%,#ff2a2a 35%,#e01b1b 65%,#b91c1c 100%);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;filter:drop-shadow(0 0 8px rgba(255,42,42,.9)) drop-shadow(0 0 20px rgba(217,35,35,.6))}
