@@ -1,6 +1,6 @@
 /* Data layer: single place to swap localStorage for a real API later. */
 const DB = (() => {
-  const KEY = 'mp_db_v7';
+  const KEY = 'mp_db_v8';
   const PROTECTED = ['orders','returns','refunds','commissions','payouts','auditlog','subscriptions','subpayments'];
   const READONLY = ['auditlog'];
   let db = null;
@@ -232,7 +232,7 @@ const DB = (() => {
     push('shops',{seller:13,name:'GroceryMart',city:'Karachi',description:'Daily grocery and household essentials',rating:4.4});
     push('shops',{seller:14,name:'AutoCare Store',city:'Rawalpindi',description:'Car and bike accessories',rating:4.3});
     push('shops',{seller:15,name:'BabyNest',city:'Islamabad',description:'Baby care, clothing and gear',rating:4.8});
-    /* 12 Daraz-style categories, 10 products each = 120. */
+    /* 12 Daraz-style categories, 12 products each = 144. */
     push('categories',{name:'Mobile Phones',parent:''});
     push('categories',{name:'Electronics',parent:''});
     push('categories',{name:'Computers & Laptops',parent:''});
@@ -514,6 +514,30 @@ const DB = (() => {
       [12,15,15,144,'Soft Baby Blanket',1799,2499,'Warm plush blanket wraps baby in soft cosy comfort','https://image.nihaowholesale.com/filters:quality(80)/filters:format(webp)/product/2026/8/13/2087723152774926336/Frazada-Para-Beb-Suave-Y-Acogedora-Ideal-Para-Mantener-A-Tu-Peque-o-C-modo-Y-Abrigado-display-picture-3.jpg','Bear Print'],
       [12,15,15,144,'Soft Sole Baby Shoes',1299,1899,'Flexible soft soles support tiny feet learning to walk','https://cf.shopee.co.th/file/th-11134201-7rasl-m4sroigp6w0t82','White - 6-12 Months'],
       [12,15,15,146,'Foldable Baby Play Mat',3499,4999,'Padded foldable mat gives baby safe space to play','https://blessedbrandsllc.com/cdn/shop/files/1_5e208251-bd38-43c4-9556-cf1fc93db377.jpg?v=1798043407&width=3840','Safari Animal Print'],
+      [1,5,5,16,'OnePlus Nord CE 5G Smartphone',84999,119999,'Smooth AMOLED display, fast charging and clean OxygenOS experience','https://www.notebookcheck-ru.com/fileadmin/Notebooks/OnePlus/Nord_CE_5G/4_zu_3_Teaser.jpg','256GB'],
+      [1,5,5,11,'Samsung Galaxy S24 Smartphone',219999,279999,'Flagship Galaxy AI phone with brilliant display and pro camera','https://ithardware.pl/media/artykul/31187/010-galaxy-s24-onyxblack-front_(1)_eb7ae9782e.jpg','256GB Onyx Black'],
+      [2,6,6,21,'Haier Double Door Refrigerator',134999,179999,'Spacious frost-free refrigerator with energy saving inverter compressor','https://www.overly.it/698606/haier-htr3620cnmg-comb-c-nf-414lt-inox-inver-h205-l595-p667-3porte.jpg','14 Cubic Feet'],
+      [2,6,6,20,'Dawlance Automatic Washing Machine',74999,99999,'Fully automatic washer with gentle fabric care and low noise','https://www.hcsupermart.com/wp-content/uploads/2022/12/DWF-7120-W-Inverter.png','8kg Top Load'],
+      [3,7,7,34,'Kingston USB Flash Drive 64GB',1799,2699,'Fast USB 3.2 storage for documents, photos and videos','https://media.ldlc.com/r1600/ld/products/00/06/36/91/LD0006369134.jpg','64GB'],
+      [3,7,7,37,'Arctic Hunter Laptop Backpack',5499,8499,'Water-resistant backpack with padded 15.6 inch laptop sleeve','https://arctichunter.com.bd/wp-content/uploads/2025/01/Arctic_Hunter_B00478_1600x1600_verified-900x900.png','15.6 inch / Black'],
+      [4,8,8,44,'Men Formal Dress Shirt Blue',2999,5998,'Slim fit formal shirt with crisp collar for office wear','https://wolczanka.pl/mis/d/niebieska-koszula-d%C5%82ugi-r%C4%99kaw-w%C3%B3lczanka-201032.jpg','Size L / Blue'],
+      [4,8,8,47,'Fastrack Men Sunglasses',2499,3999,'UV-protected stylish sunglasses for daily outdoor wear','https://d3995ea24pmi7m.cloudfront.net/ft-media/catalog/product/M/2/M279GY2PV_7_lar.jpg','Black Frame'],
+      [5,9,9,60,'Sapphire Embroidered Kurta',4499,6499,'Elegant embroidered kurta with premium fabric and festive detailing','https://sapphire-online.com/on/demandware.static/-/Sites-sapphire-master-catalog/default/dw5b546500/images/June26/8thJune26/PRSCHMV6114S_999_2.jpg','Size: Medium'],
+      [5,9,9,53,'Women Block Heel Sandals',3299,4999,'Comfortable block heels with cushioned sole for all-day wear','https://m.media-amazon.com/images/I/51TI-MgsoML.jpg','Size: UK 7'],
+      [6,1,1,62,'Westpoint Microwave Oven 20L',21999,29999,'20 litre microwave with defrost, grill and easy dial controls','https://panahman.com/wp-content/uploads/2026/10/pnmb-c3736f384a4bea3f4c2b753a-420x420.png','20 Litre'],
+      [6,1,1,63,'Anex Blender Juicer 2-in-1',8999,13999,'Powerful blender and juicer for smoothies, shakes and spices','https://ae04.alicdn.com/kf/S5aa9fece69954ba7b8372d73451beb2eD.jpg','1.5 Litre Jar'],
+      [7,10,10,71,'Vatika Enriched Hair Oil',549,799,'Enriched hair oil nourishes roots for stronger, shinier hair','https://cdn.salla.sa/NXrmY/943f3ad6-c380-4a66-8662-af81cfac5c1a-1000x700-PAS1U5ShtjzjlYe1hbWm6PEd1lFUx7AcZwRJh0O2.png','300ml'],
+      [7,10,10,78,'Centrum Multivitamin Tablets',3499,4999,'Daily multivitamin supporting energy, immunity and overall health','https://i5.walmartimages.com/seo/Centrum-Adult-Multivitamin-Multimineral-Supplement-Tablet-Vitamin-D3-200-Count_810a3f6b-49b0-499c-91a7-65561f0ed768_1.639e050c8a2bb43399b8ef3107754ac3.jpeg','60 Tablets'],
+      [8,11,11,87,'Speed Skipping Rope',999,1998,'Adjustable steel-wire speed rope for cardio and boxing training','https://cdn.manomano.com/sport-jump-ropes-28m-adjustable-speed-jump-rope-skipping-rope-for-kids-adults-women-men-skipping-rope-for-sports-fitness-boxingblackblue-L-29865617-90763571_1.jpg','Adjustable Length'],
+      [8,11,11,91,'BlenderBottle Protein Shaker 28oz',2299,3299,'Leak-proof shaker with mixing ball for smooth protein shakes','https://eiweissdealer24.de/media/image/84/b9/91/Radian-Tritan-black_600x600@2x.png','28oz / Black'],
+      [9,12,12,108,'Classic Ludo Board Game',1199,1799,'Family favourite ludo game with board, tokens and dice','https://m.media-amazon.com/images/I/71BLeRGMhyL.jpg','2-4 Players'],
+      [9,12,12,106,'Kids Play Kitchen Set',5999,8999,'Interactive play kitchen with sounds, utensils and storage','https://islandshop.ru/uploads/images/product/1/12971_2.jpg','42-Piece Set'],
+      [10,13,13,118,'Peek Freans Assorted Biscuits',449,898,'Crunchy assorted biscuits perfect with evening chai','https://express.stongs.com/media/uploads/product/00065987204261_a1c1_en.jpg','Family Pack'],
+      [10,13,13,123,'Shan Biryani Masala',249,349,'Authentic biryani spice mix for rich, flavourful homemade biryani','https://meatone.ae/wp-content/uploads/2025/01/biryani.webp','100g Pack'],
+      [11,14,14,130,'Ambi Pur Car Air Freshener',899,1299,'Long-lasting car freshener keeps cabin fresh on every drive','https://i.ebayimg.com/images/g/a04AAOSwAxZjZOvm/s-l1600.jpg','Citrus Zest'],
+      [11,14,14,127,'Anti-Slip Steering Wheel Cover',1499,2998,'Comfortable grip cover fits most standard car steering wheels','https://i.ebayimg.com/images/g/nHAAAOSwMmlbWPMc/s-l1200.jpg','Black'],
+      [12,15,15,142,'Fisher-Price Musical Baby Toy',2799,3999,'Colourful musical toy with lights and sounds for baby playtime','https://i.pinimg.com/originals/5e/74/12/5e741273521f94073f5ad30ddece66e2.jpg','6 Months+'],
+      [12,15,15,143,'Nuby No-Spill Sippy Cup',999,1499,'No-spill sippy cup with soft spout, easy for little hands','https://cdn1.concung.com/storage/images/a2e84c1006cfe86fe930b31e223571fa.jpg','240ml'],
     ];
     PRODUCTS.forEach((p, i) => {
       push('products',{category:p[0],shop:p[1],seller:p[2],brand:p[3],name:p[4],price:p[5],oldPrice:p[6],description:p[7],status:'active',image:p[8]});
